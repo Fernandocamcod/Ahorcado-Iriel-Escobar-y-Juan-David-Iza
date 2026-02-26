@@ -1,0 +1,118 @@
+:root {
+    --primary: #ff007f; /* Rosa Neón */
+    --secondary: #00f2ff; /* Cian */
+    --accent: #7a00ff; /* Púrpura */
+    --bg: #0d0d1a;
+    --card: #1a1a2e;
+    --text: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Arial Black', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.screen {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    transition: 0.5s;
+}
+
+.hidden { display: none; }
+
+.glass-card, .game-container {
+    background: var(--card);
+    padding: 40px;
+    border-radius: 30px;
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 20px var(--primary), inset 0 0 10px rgba(255,0,127,0.2);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+.neon-text {
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+}
+
+.neon-text span { color: var(--secondary); text-shadow: 0 0 10px var(--secondary); }
+
+.setup-group { margin: 30px 0; }
+
+.options {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.opt-btn {
+    background: transparent;
+    border: 2px solid var(--secondary);
+    color: var(--secondary);
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.opt-btn.active {
+    background: var(--secondary);
+    color: #000;
+    box-shadow: 0 0 15px var(--secondary);
+}
+
+.main-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--primary);
+    transition: 0.3s;
+}
+
+.main-btn:hover { transform: scale(1.1); box-shadow: 0 0 25px var(--primary); }
+
+/* --- Game Specific --- */
+.game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.stats-box { background: rgba(0,0,0,0.5); padding: 10px; border-radius: 10px; font-size: 0.8rem; }
+.stats-box b { color: var(--secondary); }
+
+.hangman-box { background: rgba(255,255,255,0.05); border-radius: 20px; height: 180px; margin: 20px 0; display: flex; justify-content: center; align-items: flex-end; }
+.drawing { position: relative; width: 120px; height: 160px; }
+.base, .pole, .bar { background: var(--text); position: absolute; }
+.base { width: 60px; height: 4px; bottom: 0; left: 30px; }
+.pole { width: 4px; height: 150px; left: 30px; bottom: 0; }
+.bar { width: 60px; height: 4px; left: 30px; top: 10px; }
+.rope { width: 2px; height: 20px; background: #999; position: absolute; left: 90px; top: 10px; }
+
+.body-part { background: var(--secondary); position: absolute; display: none; box-shadow: 0 0 10px var(--secondary); }
+#head { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--secondary); background: transparent; top: 30px; left: 75px; }
+#body { width: 3px; height: 50px; left: 89px; top: 60px; }
+#left-arm, #right-arm { width: 20px; height: 3px; top: 80px; }
+#left-arm { left: 69px; transform: rotate(-30deg); }
+#right-arm { left: 91px; transform: rotate(30deg); }
+#left-leg, #right-leg { width: 20px; height: 3px; top: 120px; }
+#left-leg { left: 74px; transform: rotate(-45deg); }
+#right-leg { left: 96px; transform: rotate(45deg); }
+
+.word-display { font-size: 2.2rem; letter-spacing: 8px; color: var(--secondary); margin: 20px 0; }
+.keyboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(35px, 1fr)); gap: 5px; }
+.letter { background: #333; border: none; color: white; padding: 10px; border-radius: 5px; cursor: pointer; }
+.letter:disabled { opacity: 0.3; }
+
+#back-to-menu { background: none; border: 1px solid #666; color: #666; cursor: pointer; border-radius: 5px; }

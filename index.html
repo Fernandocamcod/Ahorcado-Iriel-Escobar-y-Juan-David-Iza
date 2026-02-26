@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahorcado Ultra Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="start-screen" class="screen">
+        <div class="glass-card">
+            <h1 class="neon-text">AHORCADO <br><span>ULTRA</span></h1>
+            
+            <div class="setup-group">
+                <label>🌐 IDIOMA / LANGUAGE / LINGUA</label>
+                <div class="options" id="lang-options">
+                    <button class="opt-btn active" data-lang="es">Español</button>
+                    <button class="opt-btn" data-lang="en">English</button>
+                    <button class="opt-btn" data-lang="it">Italiano</button>
+                </div>
+            </div>
+
+            <div class="setup-group">
+                <label>🎮 DIFICULTAD</label>
+                <div class="options" id="diff-options">
+                    <button class="opt-btn" data-diff="facil">FÁCIL</button>
+                    <button class="opt-btn active" data-diff="medio">MEDIO</button>
+                    <button class="opt-btn" data-diff="dificil">DIFÍCIL</button>
+                </div>
+            </div>
+
+            <button id="start-game-btn" class="main-btn">¡JUGAR AHORA!</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+        <div class="game-container">
+            <div class="game-header">
+                <div class="stats-box">
+                    <span>PUNTOS: <b id="current-score">0</b></span>
+                    <span>RÉCORD: <b id="high-score">0</b></span>
+                </div>
+                <button id="back-to-menu">⬅ Menú</button>
+            </div>
+
+            <div class="game-info">
+                <p id="category-display">CATEGORÍA: <span>-</span></p>
+                <p id="mistakes-display">FALLOS: <span id="mistakes-count">0</span>/6</p>
+            </div>
+
+            <div class="hangman-box">
+                <div class="drawing">
+                    <div class="base"></div><div class="pole"></div>
+                    <div class="bar"></div><div class="rope"></div>
+                    <div id="head" class="body-part"></div>
+                    <div id="body" class="body-part"></div>
+                    <div id="left-arm" class="body-part"></div>
+                    <div id="right-arm" class="body-part"></div>
+                    <div id="left-leg" class="body-part"></div>
+                    <div id="right-leg" class="body-part"></div>
+                </div>
+            </div>
+
+            <div class="word-display" id="word-display"></div>
+            <p id="message"></p>
+            <div class="keyboard" id="keyboard"></div>
+            
+            <button id="reset-btn" class="main-btn">Siguiente Palabra</button>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
